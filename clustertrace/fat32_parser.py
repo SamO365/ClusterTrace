@@ -4,7 +4,7 @@ def read_boot_sector(image_path):
     with open(image_path, "rb") as image:
         boot_sector = image.read(512)
 
-        bytes_per_sector = struct.unpack("<H", boot_sector, 11)[0]
+        bytes_per_sector = struct.unpack_from("<H", boot_sector, 11)[0]
         sectors_per_cluster = boot_sector[13]
         reserved_sectors = struct.unpack_from("<H", boot_sector, 14)[0]
         num_fats = boot_sector[16]
